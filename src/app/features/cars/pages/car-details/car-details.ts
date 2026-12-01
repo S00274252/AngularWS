@@ -6,6 +6,7 @@ import { switchMap } from 'rxjs';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { LoadState, withLoadState } from '../../../../shared/load-state';
 import { Router, RouterLink } from '@angular/router';
+import { AuthCustomService } from '../../../../core/auth/auth-custom.service';
 
 @Component({
   selector: 'app-car-details',
@@ -15,6 +16,10 @@ import { Router, RouterLink } from '@angular/router';
 })
 export class CarDetails {
   private readonly router = inject(Router);
+
+  private authService = inject(AuthCustomService);
+  isAuthenicated = this.authService.isAuthenticated;
+
 
   private carService = inject(CarService);
 

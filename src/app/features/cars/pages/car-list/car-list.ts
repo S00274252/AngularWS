@@ -3,6 +3,7 @@ import { CarService } from '../../services/car.service';
 import { CarCard } from '../car-card/car-card';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { withLoadState } from '../../../../shared/load-state';
+import { AuthCustomService } from '../../../../core/auth/auth-custom.service';
 
 @Component({
   selector: 'app-car-list',
@@ -12,8 +13,7 @@ import { withLoadState } from '../../../../shared/load-state';
 })
 
 export class CarList  {
-
-private carService = inject(CarService);
-   state = toSignal(withLoadState(this.carService.getCars()), { requireSync: true });
+  private carService = inject(CarService);
+  state = toSignal(withLoadState(this.carService.getCars()), { requireSync: true });
 }
 
