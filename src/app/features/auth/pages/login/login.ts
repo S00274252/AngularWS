@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatButtonModule } from '@angular/material/button';
@@ -23,11 +23,18 @@ export class LoginComponent {
   private snackBar = inject(MatSnackBar);
 
   readonly submitting = signal(false);
+  returnUrl: string = '';
+
+  private route = inject(ActivatedRoute)
 
   readonly loginForm = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(6)]]
   });
+
+  ngOnInit(){
+    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
+  }
 
   onSubmit(): void {
     if (this.loginForm.invalid) return;
@@ -40,7 +47,7 @@ export class LoginComponent {
       .login(userCredentials)
       .pipe(finalize(() => this.submitting.set(false)))
       .subscribe({
-        next: () => this.router.navigateByUrl('/'),
+        next: () => this.router.navigateByUrl(this.returnUrl),
         error: () => this.openErrorSnackBar('Incorrect email or password')
       });
   }
